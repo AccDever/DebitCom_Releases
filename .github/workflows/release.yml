@@ -1,0 +1,16 @@
+name: release
+on:
+  push:
+    branches: [main]
+    paths: [DebitCom.apk]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git clone --depth 1 "https://github.com/$GITHUB_REPOSITORY" .
+          V=$(tr -d '[:space:]' < VERSION)
+          gh release create "v$V" DebitCom.apk -R "$GITHUB_REPOSITORY" --title "DebitCom $V" --notes-file NOTES.md
